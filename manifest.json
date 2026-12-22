@@ -1,16 +1,1 @@
-{
-  "name": "Mi Escuela",
-  "short_name": "Mi Escuela",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#f1f0fb",
-  "theme_color": "#6C5CE7",
-  "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
-}
+{"name":"Mi semestre","short_name":"Semestre","start_url":"./","display":"standalone","background_color":"#f3f5f7","theme_color":"#7a1f3d","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
