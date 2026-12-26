@@ -1,756 +1,83 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Mi Escuela</title>
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg">
-<meta name="theme-color" content="#6C5CE7">
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mi Escuela</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#6C5CE7">
 <style>
-:root{--bg:#f1f0fb;--card:#fff;--tx:#2d2a45;--mu:#8a87a8;--ln:#e6e4f5;--pr:#6C5CE7;--in:#00b894;--ga:#ff6b6b;--ap:#f5a623;--sh:0 6px 20px rgba(108,92,231,.15)}
-[data-theme=dark]{--bg:#16142a;--card:#221f3d;--tx:#eceaff;--mu:#9c99c2;--ln:#332f57;--sh:0 6px 20px rgba(0,0,0,.4)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:var(--fs,15px) system-ui,sans-serif;padding-bottom:96px}
-header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top,0px));background:linear-gradient(135deg,var(--pr),#a29bfe);color:#fff;border-radius:0 0 22px 22px;box-shadow:var(--sh)}
-header h1{font-size:17px;margin:0}header small{opacity:.9;font-size:12px}
-#av{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid #fff;background:#ffffff33 center/cover;display:grid;place-items:center;font-size:18px;cursor:pointer}
-main{max-width:980px;margin:0 auto;padding:14px}
-.card{background:var(--card);border-radius:20px;padding:14px;margin-bottom:14px;box-shadow:var(--sh)}
-.card h3{margin:0 0 10px;font-size:15px}
-.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
-.blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:14px}
-.blk{background:var(--card);border-radius:18px;padding:14px;box-shadow:var(--sh);cursor:pointer;text-align:center;border:2px solid transparent;transition:.15s}
-.blk.on{border-color:var(--pr);background:rgba(108,92,231,.08)}
-.blk div{font-size:26px;margin-bottom:4px}.blk b{font-size:13px;display:block}.blk small{color:var(--mu);font-size:11px}
-.k{border-radius:14px;padding:10px;background:var(--bg)}.k small{color:var(--mu);display:block;font-size:11px}.k b{font-size:16px}
-.in,.ok{color:var(--in)}.ga,.bad{color:var(--ga)}.ap{color:var(--ap)}.pr{color:var(--pr)}
-input,select,button,textarea{font:inherit;border-radius:12px;border:1.5px solid var(--ln);background:var(--bg);color:var(--tx);padding:8px 10px;width:100%}
-textarea{min-height:80px;resize:vertical}
-button{cursor:pointer;width:auto;background:var(--pr);color:#fff;border:0;font-weight:600;padding:8px 12px}
-button.s{background:var(--bg);color:var(--tx);border:1.5px solid var(--ln)}
-button.badb{background:var(--ga);color:#fff}
-button.okb{background:var(--in);color:#fff}
-label{font-size:11.5px;color:var(--mu);display:block;margin:0 0 3px}
-.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;align-items:end}
-.row{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;padding:10px;border-radius:14px;background:var(--bg);margin-bottom:8px}
-.n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700;background:var(--pr)}
-.row small{color:var(--mu)}.chip{display:inline-block;border-radius:20px;padding:2px 8px;background:var(--card);font-size:11px;margin:2px 4px 0 0;color:var(--tx);border:1px solid var(--ln)}
-.del{background:none;color:var(--ga);padding:4px 6px;font-size:16px}
-.seg{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;padding-bottom:2px}.seg button{flex:1;white-space:nowrap}
-nav{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));max-width:960px;margin:auto;display:flex;background:var(--card);border-radius:26px;box-shadow:0 8px 28px rgba(0,0,0,.22);padding:5px;z-index:10;overflow-x:auto}
-nav button{flex:1;min-width:52px;background:none;color:var(--mu);font-size:9.5px;padding:5px 2px;border-radius:18px}
-nav button.on{background:var(--pr);color:#fff}nav span{display:block;font-size:18px;margin-bottom:1px}
-table{width:100%;border-collapse:collapse;font-size:12.5px}td,th{padding:6px 5px;text-align:left;border-bottom:1px solid var(--ln)}th{color:var(--mu);font-weight:600;font-size:11.5px}
-.sc{overflow:auto}
-#ov{position:fixed;inset:0;background:#0008;z-index:20;display:grid;place-items:center;padding:12px}
-#ov>.card{width:100%;max-width:580px;max-height:92vh;overflow:auto;margin:0}
-.hid{display:none!important}.bar{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
-.days-pick{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.days-pick label{display:flex;align-items:center;gap:4px;background:var(--bg);border:1.5px solid var(--ln);border-radius:10px;padding:4px 8px;color:var(--tx);font-size:12px;cursor:pointer;margin:0}
-.days-pick input{width:auto;margin:0}
-.hrgrid{width:100%;border-collapse:separate;border-spacing:4px;font-size:11px}
-.hrgrid th{background:var(--bg);border-radius:8px;text-align:center;padding:6px;border:0}
-.hrgrid th.today{background:var(--pr);color:#fff}
-.hrgrid td{border:0;vertical-align:top;padding:2px;min-width:90px}
-.hcell{border-radius:10px;padding:5px;color:#fff;cursor:pointer;font-size:10.5px;line-height:1.25;box-shadow:0 2px 6px rgba(0,0,0,.15);margin-bottom:2px}
-.hcell.off{opacity:.38;filter:grayscale(1)}
-details summary{cursor:pointer;font-weight:600;font-size:12px;color:var(--pr)}
-.badge{padding:2px 7px;border-radius:10px;font-size:10.5px;font-weight:700;color:#fff}
-.notice{background:rgba(245,166,35,.16);border:1.5px solid var(--ap);border-radius:14px;padding:10px;margin-bottom:12px;font-size:13px}
-</style>
-</head>
-<body>
-<header>
-  <div><h1 id="hi">Mi Escuela</h1><small id="dt"></small></div>
-  <div id="av" onclick="openCfg()">👤</div>
-</header>
-<main id="m"></main>
-<nav id="nv"></nav>
-
+:root{--bg:#f1f0fb;--card:#fff;--tx:#2d2a45;--mu:#77749a;--ln:#e0def2;--pr:#6C5CE7;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#16142a;--card:#221f3d;--tx:#eceaff;--mu:#a6a3ca;--ln:#3a3663}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px system-ui,sans-serif;padding-bottom:90px}
+header{background:var(--pr);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 14px;border-radius:0 0 22px 22px}h1{font-size:18px;margin:0}
+main{max-width:860px;margin:auto;padding:12px}.card{background:var(--card);border-radius:18px;padding:13px;margin-bottom:12px;overflow-x:auto}h3{margin:0 0 9px;font-size:15px}
+input,select,textarea,button{font:inherit;border:1.5px solid var(--ln);border-radius:11px;padding:8px;background:var(--bg);color:var(--tx);max-width:100%}
+button{background:var(--pr);color:#fff;border:0;cursor:pointer}.s{background:var(--bg);color:var(--tx)}textarea{width:100%;min-height:80px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}label{font-size:12px;color:var(--mu);display:grid;gap:2px}
+.row{background:var(--bg);border-radius:12px;padding:9px;margin-bottom:7px;border-left:5px solid var(--pr)}small{color:var(--mu)}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid var(--ln);padding:5px;text-align:left;vertical-align:top}.hoy{outline:2px solid var(--pr)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);padding:6px 4px calc(6px + env(safe-area-inset-bottom));overflow-x:auto}
+nav button{flex:1;background:none;color:var(--mu);font-size:11px;padding:6px 3px}nav .on{color:var(--pr);font-weight:700}
+</style></head><body><header><h1 id="h"></h1></header><main id="m"></main><nav id="n"></nav>
 <script>
-const VER='2.1',KEY='mi_escuela_v1';
-const DIAS=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
-const SLOTS=['07:00-08:30','08:30-10:00','10:00-11:30','11:30-13:00','13:00-14:30','14:30-16:00','16:00-17:30','17:30-19:00','19:00-20:30'];
-const SLOTS_3H=['07:00-10:00','08:30-11:30','10:00-13:00','11:30-14:30','13:00-16:00','14:30-17:30','16:00-19:00','17:30-20:30'];
-const COLORS=[
-  ['#6C5CE7','Morado'],
-  ['#00b894','Verde esmeralda'],
-  ['#0984e3','Azul'],
-  ['#e17055','Naranja'],
-  ['#e84393','Rosa'],
-  ['#f5a623','Ámbar / Amarillo'],
-  ['#00cec9','Azul turquesa'],
-  ['#d63031','Rojo'],
-  ['#2d3436','Gris oscuro'],
-  ['#a29bfe','Lavanda']
-];
-const DEF_PLATFORMS=['Teams','Classroom','Upibirtual','Presencial'];
-const PAGES=[
-  ['principal','Principal','🏠'],
-  ['tareas','Tareas','📝'],
-  ['horario','Horario','🗓️'],
-  ['kardex','Kardex','🎓'],
-  ['propuestas','Propuestas','🧩'],
-  ['resumen','Resumen','📊'],
-  ['mas','Más','☰']
-];
-const DEF_TABS={
-  tareas:['anotar','finalizadas','info'],
-  kardex:['lista','graficas','simulacion'],
-  propuestas:['grupos','semestre','futuros'],
-  mas:['calendario','profesores','notas','prompts','credencial','mapas','extras']
-};
-const TAB_LBL={
-  anotar:'✍️ Anotar',finalizadas:'✅ Finalizadas',info:'📈 Más info',
-  lista:'📋 Kardex',graficas:'📊 Gráficas y avance',simulacion:'🧮 Simulación',
-  grupos:'📚 Grupos',semestre:'🎯 Este semestre',futuros:'🔮 Futuros semestres',
-  calendario:'📅 Calendario',profesores:'⭐ Profesores',notas:'🗒️ Anotaciones',
-  prompts:'🤖 Prompts',credencial:'🪪 Credencial',mapas:'🗺️ Mapas curriculares',extras:'👥 Horarios extras'
-};
-const TAB_ICO={calendario:'📅',profesores:'⭐',notas:'🗒️',prompts:'🤖',credencial:'🪪',mapas:'🗺️',extras:'👥'};
-const DEF_PROMPTS=[
-  {id:'p1',cat:'Tarea',title:'Explicación paso a paso',text:'Actúa como profesor universitario. Explícame paso a paso el siguiente problema y verifica cada resultado: '},
-  {id:'p2',cat:'Bitácora',title:'Estructura de bitácora de laboratorio',text:'Ayúdame a redactar la introducción, objetivos y discusión de una bitácora de laboratorio sobre: '},
-  {id:'p3',cat:'Exposición',title:'Guion de exposición',text:'Crea un guion claro y dividido por diapositivas para una exposición de 10 minutos sobre: '}
-];
-const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const uid=()=>crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2);
-const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const fmtH=s=>{if(S.ui.hr24)return s;return s.split('-').map(t=>{let[h,m]=t.split(':').map(Number);const ap=h>=12?'pm':'am';h=h%12||12;return `${h}:${String(m).padStart(2,'0')}${ap}`}).join('–')};
-
-function defState(){
-  return{
-    profile:{name:'',photo:'',theme:'light',accent:'',fs:15},
-    ui:{hr24:true,hidePages:{},tabs:JSON.parse(JSON.stringify(DEF_TABS)),platforms:[...DEF_PLATFORMS],loadMin:24,loadMed:36,loadMax:48,curSem:1,hView:'h',credPhoto:''},
-    tasks:[],
-    schedule:[],
-    noClassDays:[],
-    maps:[{id:'main',name:'Mi mapa curricular',default:true,subjects:[]}],
-    groups:[],
-    proposals:[],
-    calendar:[],
-    profs:[],
-    notes:[],
-    prompts:[...DEF_PROMPTS],
-    extraSchedules:[]
-  };
-}
-let S=load(),cur='principal',SUB={tareas:'anotar',kardex:'lista',propuestas:'grupos',mas:'calendario'},CFG='perfil',tSort='date_asc',OPEN_MAP=null,OPEN_EX=null;
-function load(){
-  try{
-    const x=JSON.parse(localStorage.getItem(KEY));
-    if(x){
-      const d=defState();
-      return{
-        ...d,...x,
-        profile:{...d.profile,...x.profile},
-        ui:{...d.ui,...x.ui,tabs:{...DEF_TABS,...(x.ui&&x.ui.tabs||{})},platforms:(x.ui&&x.ui.platforms&&x.ui.platforms.length)?x.ui.platforms:[...DEF_PLATFORMS]}
-      };
-    }
-  }catch{}
-  return defState();
-}
-const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
-const mainMap=()=>S.maps.find(m=>m.default)||S.maps[0];
-const todayNoClasses=()=>{const td=iso(new Date());return S.noClassDays.filter(x=>x.date===td)};
-const profAvg=name=>{const p=S.profs.find(x=>x.name.trim().toLowerCase()===String(name||'').trim().toLowerCase());if(!p)return null;const vals=Object.values(p.c||{}).filter(v=>v!==null&&v!==''&&!isNaN(+v)).map(Number);return vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null};
-const kardexStats=map=>{
-  const s=map.subjects||[],taken=s.filter(x=>x.status==='ok'),grades=taken.filter(x=>x.grade!==''&&!isNaN(+x.grade)).map(x=>+x.grade);
-  const avg=grades.length?grades.reduce((a,b)=>a+b,0)/grades.length:0;
-  const totCr=s.reduce((a,x)=>a+(+x.credits||0),0),okCr=taken.reduce((a,x)=>a+(+x.credits||0),0);
-  const curS=s.filter(x=>x.status==='pend'||+x.semTaken===+S.ui.curSem).filter(x=>x.grade!==''&&!isNaN(+x.grade)).map(x=>+x.grade);
-  const curAvg=curS.length?curS.reduce((a,b)=>a+b,0)/curS.length:0;
-  return{total:s.length,done:taken.length,pend:s.filter(x=>x.status==='pend').length,left:s.length-taken.length,totCr,okCr,leftCr:totCr-okCr,pctCr:totCr?Math.round(okCr/totCr*100):0,avg,curAvg};
-};
-function expandSlots(range){
-  const m=String(range||'').match(/(\d{1,2}:\d{2})\s*[-–]\s*(\d{1,2}:\d{2})/);if(!m)return[];
-  const toMin=t=>{const[h,mm]=t.split(':').map(Number);return h*60+mm};
-  const s=toMin(m[1]),e=toMin(m[2]);
-  return SLOTS.filter(sl=>{const[a,b]=sl.split('-').map(toMin);return(a>=s&&b<=e)||(a<e&&b>s)});
-}
-const allSubjNames=()=>[...new Set([...mainMap().subjects.map(s=>s.name),...S.schedule.map(c=>c.name)])];
-const colorOpts=()=>COLORS.map(([hex,name])=>`<option value="${hex}">${name}</option>`).join('');
-
-function theme(){
-  document.documentElement.dataset.theme=S.profile.theme||'light';
-  const st=document.documentElement.style;
-  st.setProperty('--fs',(S.profile.fs||15)+'px');
-  if(S.profile.accent)st.setProperty('--pr',S.profile.accent);else st.removeProperty('--pr');
-  const av=$('#av');av.style.backgroundImage=S.profile.photo?`url(${S.profile.photo})`:'';av.textContent=S.profile.photo?'':'👤';
-  const d=new Date(),h=d.getHours();
-  $('#hi').textContent=(h<12?'Buenos días':h<19?'Buenas tardes':'Buenas noches')+(S.profile.name?', '+S.profile.name:'');
-  $('#dt').textContent=d.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-}
-function nav(){
-  const vis=PAGES.filter(([k])=>!S.ui.hidePages[k]);
-  if(!vis.some(([k])=>k===cur))cur=(vis[0]||PAGES[0])[0];
-  $('#nv').innerHTML=vis.map(([k,l,i])=>`<button class="${cur===k?'on':''}" onclick="go('${k}')"><span>${i}</span>${l}</button>`).join('');
-}
-function go(k){cur=k;nav();render();scrollTo(0,0)}
-function seg(page){
-  const list=S.ui.tabs[page]||DEF_TABS[page];
-  if(!list.includes(SUB[page]))SUB[page]=list[0];
-  return`<div class=seg>${list.map(t=>`<button class="${SUB[page]===t?'':'s'}" onclick="SUB['${page}']='${t}';render()">${TAB_LBL[t]||t}</button>`).join('')}</div>`;
-}
-function render(){
-  const m=$('#m');
-  if(cur==='principal')return m.innerHTML=vPrincipal();
-  if(cur==='tareas')return m.innerHTML=seg('tareas')+vTareas();
-  if(cur==='horario')return m.innerHTML=vHorario();
-  if(cur==='kardex')return m.innerHTML=seg('kardex')+vKardex();
-  if(cur==='propuestas')return m.innerHTML=seg('propuestas')+vPropuestas();
-  if(cur==='resumen')return m.innerHTML=vResumen();
-  if(cur==='mas')return m.innerHTML=vMasBlocks()+vMas();
-}
-
-/* ---------- PRINCIPAL ---------- */
-function vPrincipal(){
-  const st=kardexStats(mainMap()),td=iso(new Date()),dow=DIAS[(new Date().getDay()+6)%7],ncs=todayNoClasses();
-  const allDayOff=ncs.some(n=>!n.subject);
-  const todayCls=S.schedule.filter(c=>c.slots.some(s=>s.day===dow));
-  const pendT=S.tasks.filter(t=>!t.done).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')).slice(0,5);
-  const upCal=S.calendar.filter(e=>e.date>=td).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,4);
-  return`
-  ${ncs.map(n=>`<div class=notice>🚫 <b>Hoy (${n.date})${n.subject?' · '+esc(n.subject):' · Todo el día'}:</b> ${esc(n.note)}</div>`).join('')}
-  <div class=card style="background:linear-gradient(135deg,var(--pr),#a29bfe);color:#fff">
-    <small style="opacity:.9">Resumen rápido · Semestre ${S.ui.curSem}</small>
-    <div style="font-size:32px;font-weight:800;margin:4px 0">${st.avg.toFixed(2)}</div>
-    <small>Promedio general · ${st.done}/${st.total} materias · ${st.pctCr}% créditos</small>
-  </div>
-  <div class=card><h3>🗓️ Clases de hoy (${dow})</h3>${allDayOff?'<small style="color:var(--ap)">Día marcado sin clases.</small>':todayCls.length?todayCls.map(c=>{
-    const off=ncs.some(n=>n.subject&&n.subject.toLowerCase()===c.name.toLowerCase());
-    return`<div class=row style="${off?'opacity:.45':''}"><div class=n style="background:${c.color}">📘</div><div><b>${esc(c.name)}${off?' (Cancelada)':''}</b><br><small>${esc(c.group||'')} · Salón ${esc(c.room||'—')} · ${c.slots.filter(s=>s.day===dow).map(s=>fmtH(s.slot)).join(', ')}</small></div><button class=s onclick="go('horario')">Ver</button></div>`;
-  }).join(''):'<small style="color:var(--mu)">Sin clases programadas hoy.</small>'}</div>
-  <div class=card><h3>📝 Tareas y exámenes próximos</h3>${pendT.length?pendT.map((t,i)=>`<div class=row><div class=n style="background:${t.kind==='examen'?'var(--ga)':'var(--pr)'}">${i+1}</div><div><b>${t.kind==='examen'?'[EXAMEN] ':''}${esc(t.desc)}</b><br><small>${esc(t.subject)} · Entrega: ${t.due||'—'} ${t.prio==='alta'?'· 🔴 Alta':''}</small></div><button class=okb onclick="toggleTask('${t.id}')">✓</button></div>`).join(''):'<small style="color:var(--mu)">No tienes tareas pendientes.</small>'}</div>
-  <div class=card><h3>📅 Próximas fechas importantes</h3>${upCal.length?upCal.map(e=>`<div class=row><div class=n style="background:var(--ap)">★</div><div><b>${esc(e.title)}</b><br><small>${e.date} · ${esc(e.type||'General')}</small></div><span></span></div>`).join(''):'<small style="color:var(--mu)">Agrega fechas en Más → Calendario.</small>'}</div>`;
-}
-
-/* ---------- TAREAS / EXÁMENES ---------- */
-function vTareas(){
-  const tab=SUB.tareas;
-  if(tab==='anotar'){
-    let list=S.tasks.filter(t=>!t.done);
-    if(tSort==='date_asc')list.sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));
-    if(tSort==='date_desc')list.sort((a,b)=>(b.due||'').localeCompare(a.due||''));
-    if(tSort==='subj')list.sort((a,b)=>(a.subject||'').localeCompare(b.subject||''));
-    if(tSort==='exam_first')list.sort((a,b)=>(a.kind==='examen'?-1:1)-(b.kind==='examen'?-1:1));
-    if(tSort==='task_first')list.sort((a,b)=>(a.kind==='tarea'?-1:1)-(b.kind==='tarea'?-1:1));
-    if(tSort==='prio'){const w={alta:0,media:1,baja:2};list.sort((a,b)=>w[a.prio||'media']-w[b.prio||'media'])}
-    const subOpts=allSubjNames().map(n=>`<option value="${esc(n)}">`).join('');
-    const platOpts=(S.ui.platforms||DEF_PLATFORMS).map(p=>`<option value="${esc(p)}">${esc(p)}</option>`).join('');
-    return`<div class=card><h3>✍️ Nueva tarea o examen</h3>
-    <div class=f>
-      <div><label>Tipo</label><select id=tk><option value=tarea>Tarea</option><option value=examen>Examen</option></select></div>
-      <div><label>Materia</label><input id=ts list=subdl placeholder="Escribe para buscar..."><datalist id=subdl>${subOpts}</datalist></div>
-      <div><label>Fecha de encargo</label><input id=ta type=date value="${iso(new Date())}"></div>
-      <div><label>Fecha de entrega / examen</label><input id=td type=date></div>
-      <div><label>Plataforma / Entrega</label><select id=tp>${platOpts}</select></div>
-      <div><label>Importancia</label><select id=tpr><option value=alta>Alta</option><option value=media selected>Media</option><option value=baja>Baja</option></select></div>
-    </div>
-    <div style="margin-top:8px"><label>Descripción breve / Temas</label><input id=tx placeholder="Ej. Reporte de práctica 4"></div>
-    <div class=bar><button onclick=addTask()>Guardar</button><small style="color:var(--mu)">Puedes añadir más plataformas en ⚙️ Configuración → Perfil.</small></div></div>
-    <div class=card><div class=bar style="margin:0 0 10px"><h3 style="margin:0;flex:1">Pendientes (${list.length})</h3>
-      <select style="width:auto" onchange="tSort=this.value;render()">
-        <option value=date_asc ${tSort==='date_asc'?'selected':''}>Fecha ↑</option>
-        <option value=date_desc ${tSort==='date_desc'?'selected':''}>Fecha ↓</option>
-        <option value=subj ${tSort==='subj'?'selected':''}>Materia</option>
-        <option value=prio ${tSort==='prio'?'selected':''}>Importancia</option>
-        <option value=exam_first ${tSort==='exam_first'?'selected':''}>Exámenes primero</option>
-        <option value=task_first ${tSort==='task_first'?'selected':''}>Tareas primero</option>
-      </select></div>
-    ${list.map((t,i)=>`<div class=row><div class=n style="background:${t.kind==='examen'?'var(--ga)':'var(--pr)'}">${i+1}</div>
-      <div><b>${t.kind==='examen'?'[EXAMEN] ':''}${esc(t.desc)}</b><br>
-      <small>${esc(t.subject)} · Encargo: ${t.assigned||'—'} · Entrega: <b>${t.due||'—'}</b></small><br>
-      <span class=chip>${esc(t.platform||'Sin plataforma')}</span><span class=chip>${t.prio||'media'}</span></div>
-      <div style="display:flex;gap:4px"><button class=okb onclick="toggleTask('${t.id}')">✓</button><button class=del onclick="delTask('${t.id}')">🗑️</button></div></div>`).join('')||'<small style="color:var(--mu)">Todo al día.</small>'}</div>`;
-  }
-  if(tab==='finalizadas'){
-    const list=S.tasks.filter(t=>t.done);
-    return`<div class=card><h3>✅ Finalizadas (${list.length})</h3>${list.map((t,i)=>`<div class=row><div class=n style="background:var(--in)">${i+1}</div><div><b>${esc(t.desc)}</b><br><small>${esc(t.subject)} · ${t.due||'—'} · ${esc(t.platform||'')}</small></div><div style="display:flex;gap:4px"><button class=s onclick="toggleTask('${t.id}')">↩</button><button class=del onclick="delTask('${t.id}')">🗑️</button></div></div>`).join('')||'<small style="color:var(--mu)">Sin tareas finalizadas.</small>'}</div>`;
-  }
-  const tot=S.tasks.length,done=S.tasks.filter(t=>t.done).length,pct=tot?Math.round(done/tot*100):0;
-  const bySub={};S.tasks.forEach(t=>{const k=t.subject||'General';bySub[k]=bySub[k]||{c:0,d:0};bySub[k].c++;if(t.done)bySub[k].d++});
-  return`<div class=card><h3>📈 Estadísticas de entregas</h3><div class=g>
-    <div class=k><small>Total creadas</small><b>${tot}</b></div>
-    <div class=k><small>Finalizadas</small><b class=in>${done}</b></div>
-    <div class=k><small>Porcentaje</small><b class=pr>${pct}%</b></div>
-  </div></div>
-  <div class="card sc"><h3>Por materia</h3><table><tr><th>Materia</th><th>Creadas</th><th>Finalizadas</th><th>%</th></tr>
-  ${Object.entries(bySub).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.c}</td><td>${v.d}</td><td>${Math.round(v.d/v.c*100)}%</td></tr>`).join('')||'<tr><td colspan=4>Sin datos</td></tr>'}</table></div>`;
-}
-function addTask(){
-  const desc=$('#tx').value.trim();if(!desc)return alert('Escribe una descripción.');
-  S.tasks.push({id:uid(),kind:$('#tk').value,subject:$('#ts').value.trim()||'General',assigned:$('#ta').value,due:$('#td').value,platform:$('#tp').value,prio:$('#tpr').value,desc,done:false});
-  save();render();
-}
-function toggleTask(id){const t=S.tasks.find(x=>x.id===id);if(t){t.done=!t.done;save();render()}}
-function delTask(id){S.tasks=S.tasks.filter(x=>x.id!==id);save();render()}
-
-/* ---------- HORARIO ---------- */
-function renderMiniGrid(items,dow='',ncs=[]){
-  const allDayOff=ncs.some(n=>!n.subject);
-  return`<div class=sc><table class=hrgrid><tr><th>Hora</th>${DIAS.map(d=>`<th class="${d===dow?'today':''}">${d.slice(0,3)}</th>`).join('')}</tr>
-  ${SLOTS.map(sl=>`<tr><th style="font-size:10px;white-space:nowrap">${fmtH(sl)}</th>${DIAS.map(d=>{
-    const hit=items.filter(c=>c.slots.some(s=>s.day===d&&s.slot===sl));
-    return`<td>${hit.map(c=>{
-      const off=d===dow&&(allDayOff||ncs.some(n=>n.subject&&n.subject.toLowerCase()===c.name.toLowerCase()));
-      return`<div class="hcell ${off?'off':''}" style="background:${c.color}" onclick="${c._ro?'':`showClass('${c.id}')`}"><b>${esc(c.name)}</b><br>${esc(c.room||'')} ${c.group?'('+esc(c.group)+')':''}</div>`;
-    }).join('')}</td>`;
-  }).join('')}</tr>`).join('')}</table></div>`;
-}
-function vHorario(){
-  const dow=DIAS[(new Date().getDay()+6)%7],v=S.ui.hView||'h',ncs=todayNoClasses();
-  const grid=v==='h'?renderMiniGrid(S.schedule,dow,ncs)
-  :`<div class=sc>${DIAS.map(d=>{
-    const hit=S.schedule.filter(c=>c.slots.some(s=>s.day===d));
-    return`<div style="margin-bottom:10px"><b style="color:${d===dow?'var(--pr)':'var(--tx)'}">${d}${d===dow?' (Hoy)':''}</b>
-    ${hit.length?hit.map(c=>{
-      const off=d===dow&&ncs.some(n=>!n.subject||(n.subject.toLowerCase()===c.name.toLowerCase()));
-      return`<div class=row onclick="showClass('${c.id}')" style="cursor:pointer;margin-top:4px;opacity:${off?.42:1}"><div class=n style="background:${c.color}">📘</div><div><b>${esc(c.name)}${off?' (Sin clase)':''}</b><br><small>${c.slots.filter(s=>s.day===d).map(s=>fmtH(s.slot)).join(', ')} · Salón ${esc(c.room||'—')} · ${esc(c.prof||'')}</small></div><span>›</span></div>`;
-    }).join(''):'<br><small style="color:var(--mu)">Sin clases</small>'}</div>`;
-  }).join('')}</div>`;
-  const subjOpts=`<option value="">— Todo el día —</option>`+S.schedule.map(c=>`<option value="${esc(c.name)}">${esc(c.name)}</option>`).join('');
-  return`${ncs.map(n=>`<div class=notice>🚫 <b>Hoy (${n.date})${n.subject?' · '+esc(n.subject):' · Todo el día'}:</b> ${esc(n.note)}</div>`).join('')}
-  <div class=card><div class=bar style="margin:0 0 10px"><h3 style="margin:0;flex:1">🗓️ Horario inscrito</h3>
-    <button class="s ${v==='h'?'pr':''}" onclick="S.ui.hView='h';save();render()">Horizontal</button>
-    <button class="s ${v==='v'?'pr':''}" onclick="S.ui.hView='v';save();render()">Vertical</button>
-    <button onclick="openAddClass()">+ Materia</button></div>${grid}</div>
-  <div class=card><h3>🚫 Días sin clases / cancelaciones</h3>
-    <div class=f>
-      <div><label>Fecha</label><input id=ncd type=date value="${iso(new Date())}"></div>
-      <div><label>Materia (opcional)</label><select id=ncs>${subjOpts}</select></div>
-      <div><label>Motivo / Nota</label><input id=ncn placeholder="Ej. Puente o profe canceló"></div>
-    </div>
-    <div class=bar><button onclick="addNoClass()">Anotar</button></div>
-    ${S.noClassDays.map((n,i)=>`<div class=row><div class=n style="background:var(--ap)">!</div><div><b>${n.date}${n.subject?' · '+esc(n.subject):' · Todo el día'}</b><br><small>${esc(n.note)}</small></div><button class=del onclick="S.noClassDays.splice(${i},1);save();render()">🗑️</button></div>`).join('')}
-  </div>`;
-}
-function openAddClass(targetExtraId=null){
-  const dl=allSubjNames().map(n=>`<option value="${esc(n)}">`).join('');
-  ov(`<div class=card><h3>${targetExtraId?'+ Materia al horario extra':'+ Agregar materia al horario'}</h3>
-  <div class=f>
-    <div><label>Materia (autocompleta del mapa)</label><input id=hc_n list=hcdl placeholder="Ej. Bioquímica..."><datalist id=hcdl>${dl}</datalist></div>
-    <div><label>Grupo</label><input id=hc_g placeholder="Ej. 5BV1"></div>
-    <div><label>Salón</label><input id=hc_r placeholder="Ej. B-204"></div>
-    <div><label>Equipo (opcional)</label><input id=hc_t placeholder="Ej. Equipo 3"></div>
-    <div><label>Color</label><select id=hc_c>${colorOpts()}</select></div>
-    <div><label>Bloque horario</label><select id=hc_s>
-      <optgroup label="Bloques de 1.5 horas (Teoría)">${SLOTS.map(s=>`<option value="${s}">${fmtH(s)}</option>`).join('')}</optgroup>
-      <optgroup label="Bloques de 3 horas (Laboratorio)">${SLOTS_3H.map(s=>`<option value="${s}">${fmtH(s)} (3 hrs)</option>`).join('')}</optgroup>
-    </select></div>
-  </div>
-  <div style="margin-top:8px"><label>Días que se repite</label>
-    <div class=days-pick>${DIAS.map(d=>`<label><input type=checkbox class=hc_day value="${d}">${d.slice(0,3)}</label>`).join('')}</div>
-  </div>
-  <div style="margin-top:8px"><label>Profesor(es) (uno o hasta 3 separados por / o salto de línea)</label><textarea id=hc_p style="min-height:56px" placeholder="Ej. Prof. Ana / Prof. Luis / Prof. Pedro"></textarea></div>
-  <div class=bar><button onclick="saveClass('${targetExtraId||''}')">Guardar</button><button class=s onclick="closeOv()">Cancelar</button></div></div>`);
-}
-function saveClass(extraId){
-  const name=$('#hc_n').value.trim();if(!name)return alert('Pon el nombre de la materia.');
-  const days=[...document.querySelectorAll('.hc_day:checked')].map(el=>el.value);
-  if(!days.length)return alert('Selecciona al menos un día.');
-  const expanded=expandSlots($('#hc_s').value);
-  const newSlots=days.flatMap(day=>expanded.map(slot=>({day,slot})));
-  const prof=$('#hc_p').value.split(/\r?\n|\//).map(x=>x.trim()).filter(Boolean).join(' / ');
-  const arr=extraId?(S.extraSchedules.find(x=>x.id===extraId).items):S.schedule;
-  const ex=arr.find(c=>c.name.toLowerCase()===name.toLowerCase()&&c.group===$('#hc_g').value.trim());
-  if(ex){ex.slots.push(...newSlots);if($('#hc_r').value)ex.room=$('#hc_r').value;if(prof)ex.prof=ex.prof?ex.prof+' / '+prof:prof;}
-  else arr.push({id:uid(),name,group:$('#hc_g').value.trim(),room:$('#hc_r').value.trim(),prof,team:$('#hc_t').value.trim(),color:$('#hc_c').value,slots:newSlots,_ro:!!extraId});
-  save();closeOv();render();
-}
-function showClass(id){
-  const c=S.schedule.find(x=>x.id===id);if(!c)return;
-  const pend=S.tasks.filter(t=>!t.done&&t.subject.toLowerCase()===c.name.toLowerCase());
-  ov(`<div class=card><h3>${esc(c.name)}</h3>
-  <p style="font-size:13px;line-height:1.6"><b>Grupo:</b> ${esc(c.group||'—')}<br><b>Salón:</b> ${esc(c.room||'—')}<br><b>Profesor(es):</b> ${esc(c.prof||'—')}<br><b>Equipo:</b> ${esc(c.team||'—')}<br><b>Tareas pendientes:</b> ${pend.length?`<span class=bad>Sí (${pend.length})</span>`:'<span class=ok>No</span>'}</p>
-  <div class=bar><button class=badb onclick="S.schedule=S.schedule.filter(x=>x.id!=='${id}');save();closeOv();render()">Quitar del horario</button><button class=s onclick="closeOv()">Cerrar</button></div></div>`);
-}
-function addNoClass(){const d=$('#ncd').value;if(!d)return;S.noClassDays.push({date:d,subject:$('#ncs').value||'',note:$('#ncn').value.trim()||'Sin clases'});save();render()}
-
-/* ---------- KARDEX ---------- */
-function vKardex(){
-  const tab=SUB.kardex,map=mainMap(),st=kardexStats(map);
-  if(tab==='lista'){
-    return`<div class=card><div class=g>
-      <div class=k><small>Promedio General</small><b class=pr>${st.avg.toFixed(2)}</b></div>
-      <div class=k><small>Semestre Actual (${S.ui.curSem})</small><b class=in>${st.curAvg.toFixed(2)}</b></div>
-      <div class=k><small>Créditos</small><b>${st.okCr} / ${st.totCr} (${st.pctCr}%)</b></div>
-    </div></div>
-    <div class=card><h3>+ Agregar materia al Kardex / Mapa</h3>
-      <div class=f>
-        <div><label>Semestre mapa</label><input id=k_sem type=number min=1 value="${S.ui.curSem}"></div>
-        <div><label>Materia</label><input id=k_n placeholder="Nombre"></div>
-        <div><label>Subnombre (Optativa/Electiva)</label><input id=k_sub placeholder="Taller / materia"></div>
-        <div><label>Créditos</label><input id=k_cr type=number step=0.5 value="6"></div>
-        <div><label>H. Teoría</label><input id=k_ht type=number step=0.5 value="3"></div>
-        <div><label>H. Práctica</label><input id=k_hp type=number step=0.5 value="1.5"></div>
-        <div><label>Estado</label><select id=k_st><option value=ok>✓ Cursada</option><option value=no>✗ No cursada</option><option value=pend>⏳ Pendiente</option></select></div>
-        <div><label>Semestre cursado</label><input id=k_stak type=number min=1 value="${S.ui.curSem}"></div>
-        <div><label>Calificación</label><input id=k_g type=number step=0.1 min=0 max=10 placeholder="0-10"></div>
-      </div><div class=bar><button onclick="addSubj()">Añadir</button></div>
-    </div>
-    <div class="card sc"><h3>Materias (${map.subjects.length})</h3>
-    <table><tr><th>#</th><th>Sem</th><th>Materia</th><th>Créd</th><th>Estado</th><th>Sem. cursó</th><th>Calif</th><th>Detalles</th><th></th></tr>
-    ${map.subjects.map((s,i)=>`<tr><td>${i+1}</td><td>${s.sem}</td>
-      <td><b>${esc(s.name)}</b>${s.subname?`<br><small class=pr>${esc(s.subname)}</small>`:''}</td>
-      <td>${s.credits}</td>
-      <td><select style="width:auto;padding:3px" onchange="updSubj('${s.id}','status',this.value)"><option value=ok ${s.status==='ok'?'selected':''}>✓</option><option value=no ${s.status==='no'?'selected':''}>✗</option><option value=pend ${s.status==='pend'?'selected':''}>⏳</option></select></td>
-      <td><input type=number style="width:52px;padding:3px" value="${esc(s.semTaken||'')}" onchange="updSubj('${s.id}','semTaken',this.value)"></td>
-      <td><input type=number style="width:56px;padding:3px" value="${esc(s.grade)}" onchange="updSubj('${s.id}','grade',this.value)"></td>
-      <td><details><summary>Ver</summary><div style="min-width:170px;padding-top:4px;font-size:11px">
-        T:${s.ht} P:${s.hp} Tot:${(+s.ht||0)+(+s.hp||0)}<br>
-        Subnombre (Opt/Elec): <input style="padding:2px;margin:2px 0" value="${esc(s.subname||'')}" placeholder="Taller/Optativa" onchange="updSubj('${s.id}','subname',this.value)">
-        Profesor(es): <input style="padding:2px;margin:2px 0" value="${esc(s.prof||'')}" placeholder="Nombre profe" onchange="updSubj('${s.id}','prof',this.value)">
-        Parciales: <div style="display:flex;gap:3px;margin:2px 0"><input placeholder=P1 style="width:45px;padding:2px" value="${esc(s.p1)}" onchange="updSubj('${s.id}','p1',this.value)"><input placeholder=P2 style="width:45px;padding:2px" value="${esc(s.p2)}" onchange="updSubj('${s.id}','p2',this.value)"><input placeholder=P3 style="width:45px;padding:2px" value="${esc(s.p3)}" onchange="updSubj('${s.id}','p3',this.value)"></div>
-        Mod: <select style="width:auto;padding:2px" onchange="updSubj('${s.id}','mode',this.value)">${['Ordinario','Extraordinario','ETS','Recurse'].map(m=>`<option ${s.mode===m?'selected':''}>${m}</option>`).join('')}</select>
-      </div></details></td>
-      <td><button class=del onclick="delSubj('${s.id}')">🗑️</button></td></tr>`).join('')||'<tr><td colspan=9>Agrega materias arriba o importa tu Excel en Más → Mapas curriculares.</td></tr>'}</table></div>`;
-  }
-  if(tab==='graficas'){
-    const sems={};map.subjects.filter(x=>x.status==='ok'&&x.grade!=='').forEach(x=>{const k=x.semTaken||x.sem;sems[k]=sems[k]||[];sems[k].push(+x.grade)});
-    const labels=Object.keys(sems).sort((a,b)=>a-b),vals=labels.map(k=>sems[k].reduce((a,b)=>a+b,0)/sems[k].length);
-    const w=labels.length?300/labels.length:100;
-    const svg=`<svg viewBox="0 0 320 140" style="width:100%">${labels.map((l,i)=>{const h=vals[i]/10*100;return`<rect x="${i*w+10}" y="${115-h}" width="${Math.max(12,w-20)}" height="${h}" rx="5" fill="var(--pr)"/><text x="${i*w+w/2}" y="132" font-size="10" text-anchor="middle" fill="currentColor">S${l}</text><text x="${i*w+w/2}" y="${110-h}" font-size="9" text-anchor="middle" fill="currentColor">${vals[i].toFixed(1)}</text>`}).join('')}</svg>`;
-    return`<div class=card><div class=g>
-      <div class=k><small>Cursadas</small><b class=in>${st.done} (${st.pctCr}%)</b></div>
-      <div class=k><small>Por cursar</small><b class=ga>${st.left} (${100-st.pctCr}%)</b></div>
-    </div></div>
-    <div class=card><h3>📊 Promedio por semestre</h3>${labels.length?svg:'<small style="color:var(--mu)">Registra calificaciones para ver la gráfica.</small>'}</div>`;
-  }
-  const curList=map.subjects.filter(x=>x.status==='pend');
-  return`<div class=card><h3>🧮 Simulación de materias actuales</h3>
-    <small style="color:var(--mu)">Marca materias como <b>⏳ Pendiente</b> en Kardex. Puedes simular por <b>3 parciales</b> o ingresar la <b>calificación final directa</b>.</small>
-    ${curList.map(s=>{
-      const simMode=s.simMode||'parcial';
-      return`<div class=row style="grid-template-columns:1fr auto"><div><b>${esc(s.name)}</b>
-        <select style="width:auto;padding:2px 6px;margin-left:6px;font-size:11px" onchange="updSubj('${s.id}','simMode',this.value)">
-          <option value=parcial ${simMode==='parcial'?'selected':''}>3 Parciales</option>
-          <option value=final ${simMode==='final'?'selected':''}>Calif. Final</option>
-        </select>
-        ${simMode==='parcial'
-          ?`<div style="display:flex;gap:4px;margin-top:6px"><input placeholder=P1 type=number style="width:55px" value="${esc(s.p1)}" onchange="simP('${s.id}','p1',this.value)"><input placeholder=P2 type=number style="width:55px" value="${esc(s.p2)}" onchange="simP('${s.id}','p2',this.value)"><input placeholder=P3 type=number style="width:55px" value="${esc(s.p3)}" onchange="simP('${s.id}','p3',this.value)"></div>`
-          :`<div style="margin-top:6px"><input placeholder="Calificación final" type=number step=0.1 min=0 max=10 style="width:110px" value="${esc(s.grade)}" onchange="simP('${s.id}','grade',this.value)"></div>`}
-        </div>
-      <b class=pr>${simMode==='final'?(s.grade||'—'):simAvg(s)}</b></div>`;
-    }).join('')||'<p><small>No hay materias pendientes.</small></p>'}
-  </div>`;
-}
-function addSubj(){
-  const n=$('#k_n').value.trim();if(!n)return alert('Nombre requerido.');
-  mainMap().subjects.push({id:uid(),sem:+$('#k_sem').value||1,name:n,subname:$('#k_sub').value.trim(),ht:+$('#k_ht').value||0,hp:+$('#k_hp').value||0,credits:+$('#k_cr').value||0,status:$('#k_st').value,grade:$('#k_g').value,semTaken:+$('#k_stak').value||1,mode:'Ordinario',prof:'',p1:'',p2:'',p3:''});
-  save();render();
-}
-function updSubj(id,k,v){const s=mainMap().subjects.find(x=>x.id===id);if(s){s[k]=v;save();render()}}
-function delSubj(id){mainMap().subjects=mainMap().subjects.filter(x=>x.id!==id);save();render()}
-function simP(id,k,v){const s=mainMap().subjects.find(x=>x.id===id);if(s){s[k]=v;save();render()}}
-function simAvg(s){const a=[s.p1,s.p2,s.p3].filter(x=>x!==''&&!isNaN(+x)).map(Number);return a.length?(a.reduce((u,v)=>u+v,0)/a.length).toFixed(2):'—'}
-
-/* ---------- PROPUESTAS ---------- */
-function vPropuestas(){
-  const tab=SUB.propuestas;
-  if(tab==='grupos'){
-    const names=allSubjNames();
-    return`<div class=card><h3>⚡ Importador masivo desde PDF / Tabla</h3>
-      <small style="color:var(--mu)">Pega una o varias filas copiadas de tu PDF (con tabuladores, barras <code>|</code> o espacios). Ejemplo:<br><code>3FM2 Bioquímica Farmacéutica 08:30-10:00 08:30-10:00 27 Martínez Zúñiga Rodrigo Ciencias Básicas Bioquímica</code></small>
-      <textarea id=bulk_h placeholder="Pega aquí tus filas de horario..."></textarea>
-      <div class=bar><button onclick="importBulkSchedule()">Importar filas</button></div>
-    </div>
-    <div class=card><h3>📚 Registrar grupo (manual)</h3>
-      <div class=f>
-        <div><label>Materia</label><input id=gp_n list=mdlist placeholder="Materia"><datalist id=mdlist>${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist></div>
-        <div><label>Grupo</label><input id=gp_g placeholder="Ej. 5BV2"></div>
-        <div><label>Créditos</label><input id=gp_cr type=number value="6"></div>
-        <div><label>Tipo</label><select id=gp_k><option>Teoría</option><option>Laboratorio</option></select></div>
-        <div><label>Profesor(es) (pega desde PDF)</label><input id=gp_p placeholder="Separa con / si son varios"></div>
-        <div><label>Horario</label><select id=gp_s>
-          <optgroup label="1.5 hrs (Teoría)">${SLOTS.map(s=>`<option value="${s}">${fmtH(s)}</option>`).join('')}</optgroup>
-          <optgroup label="3 hrs (Laboratorio)">${SLOTS_3H.map(s=>`<option value="${s}">${fmtH(s)} (3 hrs)</option>`).join('')}</optgroup>
-        </select></div>
-      </div>
-      <div style="margin-top:8px"><label>Días</label>
-        <div class=days-pick>${DIAS.map(d=>`<label><input type=checkbox class=gp_day value="${d}">${d.slice(0,3)}</label>`).join('')}</div>
-      </div>
-      <div class=bar><button onclick="addGroup()">Añadir grupo</button></div></div>
-    <div class=card><h3>Grupos guardados (${S.groups.length})</h3>
-      ${S.groups.map(g=>{const pa=profAvg(g.prof);return`<div class=row><div class=n style="background:${g.color||'var(--pr)'}">${esc((g.kind||'T')[0])}</div>
-      <div><b>${esc(g.name)} · ${esc(g.group)}</b><br><small>${esc(g.prof||'—')} ${pa!==null?`· ⭐ ${pa.toFixed(1)}`:''} · ${g.credits} créd · ${g.slots.map(s=>s.day.slice(0,3)+' '+fmtH(s.slot)).join(', ')}</small></div>
-      <button class=del onclick="S.groups=S.groups.filter(x=>x.id!=='${g.id}');save();render()">🗑️</button></div>`}).join('')||'<small style="color:var(--mu)">Agrega opciones de grupos arriba.</small>'}
-    </div>`;
-  }
-  if(tab==='semestre'){
-    return`<div class=card><h3>🎯 Propuestas para este semestre</h3>
-      <small style="color:var(--mu)">Carga configurada: Mín ${S.ui.loadMin} · Media ${S.ui.loadMed} · Máx ${S.ui.loadMax} créditos.</small>
-      <div class=bar><button onclick="autoProposal()">⚡ Generar automática (sin traslapes)</button></div></div>
-      ${S.proposals.filter(p=>p.kind==='actual').map(p=>{
-        const items=S.groups.filter(g=>p.groupIds.includes(g.id)).map(g=>({...g,_ro:true}));
-        return`<div class=card style="${p.star?'border:2px solid var(--ap)':''}">
-          <div class=bar style="margin:0 0 8px"><b style="flex:1">${p.star?'⭐ ':''}${esc(p.title)} (${p.credits} créd)</b>
-          <button class=s onclick="p.star=!p.star;save();render()">★</button>
-          <button class=okb onclick="applyProposal('${p.id}')">Usar en Horario</button>
-          <button class=del onclick="S.proposals=S.proposals.filter(x=>x.id!=='${p.id}');save();render()">🗑️</button></div>
-          <small style="color:var(--mu)">${p.credits<=S.ui.loadMed?'Cabe en inscripción normal':'Requiere días de altas'}</small>
-          <div style="margin-top:8px">${renderMiniGrid(items)}</div>
-        </div>`;
-      }).join('')||'<div class=card><small>Sin propuestas aún.</small></div>'}`;
-  }
-  return`<div class=card><h3>🔮 Planeador de futuros semestres</h3><p><small style="color:var(--mu)">Organiza qué materias y créditos cursarás en los próximos semestres.</small></p>
-    <div class=f><div><label>Semestre futuro</label><input id=fp_s type=number value="${+S.ui.curSem+1}"></div><div><label>Materias / Notas</label><input id=fp_t placeholder="Ej. Transferencia de Calor, Bioingeniería"></div><div><label>Créditos totales</label><input id=fp_c type=number value="36"></div></div>
-    <div class=bar><button onclick="addFuture()">Guardar plan</button></div>
-    ${S.proposals.filter(p=>p.kind==='futuro').map(p=>`<div class=row><div class=n style="background:var(--in)">S</div><div><b>${esc(p.title)}</b><br><small>${p.credits} créditos</small></div><button class=del onclick="S.proposals=S.proposals.filter(x=>x.id!=='${p.id}');save();render()">🗑️</button></div>`).join('')}</div>`;
-}
-function importBulkSchedule(){
-  const raw=($('#bulk_h').value||'').trim();if(!raw)return alert('Pega al menos una fila.');
-  // Separa registros si vienen en varias líneas con grupo al inicio (ej. 3FM2)
-  const lines=raw.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
-  let records=[];
-  if(lines.length>1&&lines.every(l=>!/\t|\|/.test(l))&&!/^\d[A-Z]{2}\d/i.test(lines[1])){
-    records=[lines.join(' ')];
-  }else{
-    records=lines;
-  }
-  let added=0;
-  for(const line of records){
-    let group='',name='',slots=[],room='',prof='';
-    if(/\t|\|/.test(line)){
-      const cols=line.split(/\t|\|/).map(c=>c.trim());
-      group=cols[0]||'';name=cols[1]||'';
-      if(cols.length>=8){
-        for(let i=0;i<5;i++)expandSlots(cols[2+i]).forEach(sl=>slots.push({day:DIAS[i],slot:sl}));
-        room=cols[7]||'';prof=cols[8]||'';
-      }else{
-        let di=0;
-        cols.slice(2).forEach(c=>{
-          const tm=c.match(/\d{1,2}:\d{2}\s*[-–]\s*\d{1,2}:\d{2}/);
-          if(tm){expandSlots(tm[0]).forEach(sl=>slots.push({day:DIAS[di%5],slot:sl}));di++;}
-          else if(/^[A-Z0-9-]{1,6}$/i.test(c)&&!room)room=c;
-          else if(c.length>5&&!prof)prof=c;
-        });
-      }
-    }else{
-      const gMatch=line.match(/^([0-9][A-Z]{1,3}[0-9]{1,2})\s+(.+)$/i);
-      if(!gMatch)continue;
-      group=gMatch[1].toUpperCase();
-      let rest=gMatch[2];
-      const times=[...rest.matchAll(/(\d{1,2}:\d{2}\s*[-–]\s*\d{1,2}:\d{2})/g)];
-      if(times.length){
-        name=rest.slice(0,times[0].index).trim();
-        times.forEach((tm,idx)=>expandSlots(tm[1]).forEach(sl=>slots.push({day:DIAS[idx%5],slot:sl})));
-        const after=rest.slice(times[times.length-1].index+times[times.length-1][0].length).trim();
-        const rMatch=after.match(/^([A-Z]{0,4}\d{1,3})\s+(.+)$/i);
-        if(rMatch){room=rMatch[1];prof=rMatch[2].replace(/\s+(Ciencias Básicas|Bioingeniería|C\. Sociales.*|Bioprocesos).*$/i,'').trim();}
-        else prof=after;
-      }else{
-        name=rest;
-      }
-    }
-    if(!name)continue;
-    if(!slots.length)slots=[{day:'Lunes',slot:'07:00-08:30'}];
-    const ex=S.groups.find(g=>g.group===group&&g.name.toLowerCase()===name.toLowerCase()&&JSON.stringify(g.slots)===JSON.stringify(slots));
-    if(ex){if(prof&&!ex.prof.includes(prof))ex.prof=(ex.prof?ex.prof+' / ':'')+prof;added++;}
-    else{
-      S.groups.push({id:uid(),name,group,credits:6,kind:/^C|^B/i.test(room)?'Laboratorio':'Teoría',prof,room,slots,color:COLORS[S.groups.length%COLORS.length][0]});
-      added++;
-    }
-  }
-  save();render();
-  alert(added?`Se procesaron ${added} registro(s) de horario.`:'No se reconoció el formato. Prueba pegando la fila completa desde el PDF.');
-}
-function addGroup(){
-  const n=$('#gp_n').value.trim();if(!n)return alert('Nombre requerido.');
-  const days=[...document.querySelectorAll('.gp_day:checked')].map(el=>el.value);
-  if(!days.length)return alert('Selecciona al menos un día.');
-  const exp=expandSlots($('#gp_s').value);
-  const slots=days.flatMap(day=>exp.map(slot=>({day,slot})));
-  S.groups.push({id:uid(),name:n,group:$('#gp_g').value.trim(),credits:+$('#gp_cr').value||0,kind:$('#gp_k').value,prof:$('#gp_p').value.trim(),slots,color:COLORS[S.groups.length%COLORS.length][0]});
-  save();render();
-}
-function autoProposal(){
-  const usedSlots=new Set(),usedSubj=new Set(),picked=[];let cr=0;
-  for(const g of S.groups){
-    if(usedSubj.has(g.name.toLowerCase()))continue;
-    if(g.slots.some(s=>usedSlots.has(s.day+s.slot)))continue;
-    if(cr+g.credits>S.ui.loadMax)continue;
-    picked.push(g.id);usedSubj.add(g.name.toLowerCase());g.slots.forEach(s=>usedSlots.add(s.day+s.slot));cr+=g.credits;
-  }
-  if(!picked.length)return alert('Primero agrega grupos en la pestaña Grupos.');
-  S.proposals.push({id:uid(),title:'Propuesta #'+(S.proposals.length+1),kind:'actual',star:false,groupIds:picked,credits:cr});
-  save();render();
-}
-function applyProposal(id){
-  const p=S.proposals.find(x=>x.id===id);if(!p||!confirm('¿Reemplazar tu horario actual con esta propuesta?'))return;
-  S.schedule=S.groups.filter(g=>p.groupIds.includes(g.id)).map(g=>({id:uid(),name:g.name,group:g.group,room:g.room||'—',prof:g.prof,team:'',color:g.color,slots:[...g.slots]}));
-  save();go('horario');
-}
-function addFuture(){S.proposals.push({id:uid(),title:`Semestre ${$('#fp_s').value}: ${$('#fp_t').value}`,kind:'futuro',credits:+$('#fp_c').value||0,groupIds:[]});save();render()}
-
-/* ---------- RESUMEN AMPLIADO ---------- */
-function vResumen(){
-  const map=mainMap(),st=kardexStats(map),td=S.tasks.filter(t=>t.done).length,pendT=S.tasks.length-td;
-  const pctT=S.tasks.length?Math.round(td/S.tasks.length*100):0;
-  const topProfs=[...S.profs].sort((a,b)=>(profAvg(b.name)||0)-(profAvg(a.name)||0)).slice(0,3);
-  return`<div class=card><h3>📊 Trayectoria académica</h3><div class=g>
-    <div class=k><small>Promedio General</small><b class=pr>${st.avg.toFixed(2)}</b></div>
-    <div class=k><small>Semestre Actual (${S.ui.curSem})</small><b class=in>${st.curAvg.toFixed(2)}</b></div>
-    <div class=k><small>Créditos Cursados</small><b>${st.okCr} / ${st.totCr}</b></div>
-    <div class=k><small>Avance de Carrera</small><b class=in>${st.pctCr}%</b></div>
-    <div class=k><small>Materias Cursadas</small><b>${st.done} / ${st.total}</b></div>
-    <div class=k><small>En curso (⏳)</small><b class=ap>${st.pend}</b></div>
-  </div></div>
-  <div class=card><h3>📝 Tareas, Exámenes y Horario</h3><div class=g>
-    <div class=k><small>Entregas Completadas</small><b class=in>${td} (${pctT}%)</b></div>
-    <div class=k><small>Pendientes</small><b class=ga>${pendT}</b></div>
-    <div class=k><small>Materias en Horario</small><b>${S.schedule.length}</b></div>
-    <div class=k><small>Días sin clases</small><b>${S.noClassDays.length}</b></div>
-    <div class=k><small>Grupos en Propuestas</small><b>${S.groups.length}</b></div>
-    <div class=k><small>Fechas Calendario</small><b>${S.calendar.length}</b></div>
-  </div></div>
-  <div class=card><h3>⭐ Profesores mejor evaluados</h3>${topProfs.length?topProfs.map(p=>`<div class=row><div class=n style="background:var(--in)">★</div><div><b>${esc(p.name)}</b></div><b class=pr>${(profAvg(p.name)||0).toFixed(2)}</b></div>`).join(''):'<small style="color:var(--mu)">Evalúa profesores en Más → Profesores.</small>'}</div>`;
-}
-
-/* ---------- MÁS EN BLOQUES ---------- */
-function vMasBlocks(){
-  const list=S.ui.tabs.mas||DEF_TABS.mas;
-  if(!list.includes(SUB.mas))SUB.mas=list[0];
-  return`<div class=blocks>${list.map(t=>`<div class="blk ${SUB.mas===t?'on':''}" onclick="SUB.mas='${t}';render()"><div>${TAB_ICO[t]||'•'}</div><b>${TAB_LBL[t].replace(/^\S+\s/,'')}</b></div>`).join('')}</div>`;
-}
-function vMas(){
-  const tab=SUB.mas;
-  if(tab==='calendario')return`<div class=card><h3>📅 Calendario Escolar</h3>
-    <div class=f><div><label>Fecha</label><input id=ce_d type=date></div><div><label>Evento</label><input id=ce_t placeholder="Altas, bajas, reinscripción..."></div><div><label>Tipo</label><select id=ce_k><option>Reinscripción</option><option>Altas/Bajas</option><option>Becas</option><option>Exámenes</option><option>Calificaciones</option><option>Otro</option></select></div></div>
-    <div class=bar><button onclick="addCal()">Guardar fecha</button></div>
-    ${S.calendar.sort((a,b)=>a.date.localeCompare(b.date)).map(e=>`<div class=row><div class=n style="background:var(--ap)">★</div><div><b>${esc(e.title)}</b><br><small>${e.date} · ${esc(e.type)}</small></div><button class=del onclick="S.calendar=S.calendar.filter(x=>x.id!=='${e.id}');save();render()">🗑️</button></div>`).join('')}</div>`;
-  if(tab==='profesores')return`<div class=card><h3>⭐ Calificar Profesor</h3>
-    <div class=f><div><label>Nombre completo</label><input id=pr_n placeholder="Pega desde PDF"></div>
-    <div><label>Carácter (0-10)</label><input id=pr_1 type=number max=10 min=0></div>
-    <div><label>Tareas (0-10)</label><input id=pr_2 type=number max=10 min=0></div>
-    <div><label>Barco (0-10)</label><input id=pr_3 type=number max=10 min=0></div>
-    <div><label>Dificultad (0-10)</label><input id=pr_4 type=number max=10 min=0></div>
-    <div><label>Exámenes (0-10)</label><input id=pr_5 type=number max=10 min=0></div></div>
-    <div class=bar><button onclick="addProf()">Guardar evaluación</button></div>
-    ${S.profs.map(p=>`<div class=row><div class=n style="background:var(--in)">⭐</div><div><b>${esc(p.name)}</b><br><small>Promedio: <b>${(profAvg(p.name)||0).toFixed(2)}</b></small></div><button class=del onclick="S.profs=S.profs.filter(x=>x.id!=='${p.id}');save();render()">🗑️</button></div>`).join('')}</div>`;
-  if(tab==='notas')return`<div class=card><h3>🗒️ Anotaciones</h3><textarea id=nt_t placeholder="Escribe tus apuntes rápidos..."></textarea><div class=bar><button onclick="S.notes.unshift({id:uid(),txt:$('#nt_t').value,d:iso(new Date())});save();render()">Guardar nota</button></div>
-    ${S.notes.map(n=>`<div class=row style="grid-template-columns:1fr auto"><div>${esc(n.txt)}<br><small>${n.d}</small></div><button class=del onclick="S.notes=S.notes.filter(x=>x.id!=='${n.id}');save();render()">🗑️</button></div>`).join('')}</div>`;
-  if(tab==='prompts')return`<div class=card><h3>🤖 Creador de Prompts</h3>
-    <div class=f><div><label>Categoría</label><input id=pm_c placeholder="Tarea, Bitácora, Expo"></div><div><label>Título</label><input id=pm_t></div></div>
-    <div style="margin-top:8px"><textarea id=pm_x placeholder="Texto del prompt..."></textarea></div>
-    <div class=bar><button onclick="S.prompts.push({id:uid(),cat:$('#pm_c').value,title:$('#pm_t').value,text:$('#pm_x').value});save();render()">Guardar prompt</button></div>
-    ${S.prompts.map(p=>`<div class=card style="background:var(--bg);margin-top:8px"><b>${esc(p.cat)} · ${esc(p.title)}</b><p style="font-size:12.5px">${esc(p.text)}</p><div class=bar><button class=s onclick="navigator.clipboard.writeText(${JSON.stringify(p.text)});alert('Copiado')">📋 Copiar</button><button class=del onclick="S.prompts=S.prompts.filter(x=>x.id!=='${p.id}');save();render()">🗑️</button></div></div>`).join('')}</div>`;
-  if(tab==='credencial')return`<div class=card style="text-align:center"><h3>🪪 Credencial escolar</h3>
-    ${S.ui.credPhoto?`<img src="${S.ui.credPhoto}" style="max-width:100%;border-radius:16px;margin-bottom:10px">`:'<div style="font-size:64px;margin:20px 0">🪪</div>'}
-    <input type=file accept="image/*" onchange="loadImg(this,u=>{S.ui.credPhoto=u;save();render()})"></div>`;
-  if(tab==='mapas')return`<div class=card><h3>🗺️ Mapas Curriculares</h3>
-    <div class=bar style="margin:0 0 10px"><input id=mp_n placeholder="Nombre (ej. Mapa de Ana)" style="flex:1"><button onclick="addMap()">+ Nuevo mapa</button></div>
-    ${S.maps.map(m=>{const st=kardexStats(m),isOpen=OPEN_MAP===m.id;return`<div class=card style="background:var(--bg);margin-bottom:8px">
-      <div class=bar style="margin:0"><b style="flex:1">${esc(m.name)} ${m.default?'<span class=badge style="background:var(--in)">Predeterminado</span>':''}</b>
-      <small>${m.subjects.length} mat · Prom: <b>${st.avg.toFixed(2)}</b></small>
-      <button class=s onclick="OPEN_MAP=OPEN_MAP==='${m.id}'?null:'${m.id}';render()">${isOpen?'Ocultar':'Ver mapa'}</button>
-      ${!m.default?`<button class=s onclick="setDefMap('${m.id}')">Usar</button>`:''}
-      <button class=del onclick="delMap('${m.id}')">🗑️</button></div>
-      ${isOpen?`<div class=sc style="margin-top:10px"><table><tr><th>#</th><th>Sem</th><th>Materia</th><th>Créd</th><th>Estado</th><th>Calif</th></tr>
-      ${m.subjects.map((s,i)=>`<tr><td>${i+1}</td><td>${s.sem}</td><td>${esc(s.name)}</td><td>${s.credits}</td>
-        <td><select style="width:auto;padding:2px" onchange="sUpdMap('${m.id}','${s.id}','status',this.value)"><option value=ok ${s.status==='ok'?'selected':''}>✓</option><option value=no ${s.status==='no'?'selected':''}>✗</option><option value=pend ${s.status==='pend'?'selected':''}>⏳</option></select></td>
-        <td><input type=number style="width:52px;padding:2px" value="${esc(s.grade)}" onchange="sUpdMap('${m.id}','${s.id}','grade',this.value)"></td></tr>`).join('')||'<tr><td colspan=6>Sin materias.</td></tr>'}</table></div>`:''}
-    </div>`}).join('')}</div>
-    <div class=card><h3>📥 Importar mapa desde Excel (copiar y pegar)</h3>
-      <small style="color:var(--mu)">Selecciona en Excel: <b>Semestre | Materia | Teoria | Practica | T/H | Créditos | Cursado | Semestre cursado</b></small>
-      <div class=bar style="margin:6px 0"><select id=imp_mp style="flex:1">${S.maps.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('')}</select></div>
-      <textarea id=bulk_map placeholder="1\tBiología celular\t3\t0\t3\t6\t✓\t1"></textarea>
-      <div class=bar><button onclick="importExcelMap()">Importar al mapa seleccionado</button></div>
-    </div>`;
-  return`<div class=card><h3>👥 Horarios extras</h3>
-    <div class=bar style="margin:0 0 10px"><input id=ex_o placeholder="Nombre de la persona (ej. Horario de Ana)" style="flex:1"><button onclick="addExtraSched()">+ Crear</button></div>
-    ${S.extraSchedules.map(e=>{const isOpen=OPEN_EX===e.id;e.items=e.items||[];return`<div class=card style="background:var(--bg);margin-bottom:8px">
-      <div class=bar style="margin:0"><b style="flex:1">👤 ${esc(e.owner)} (${e.items.length} mat.)</b>
-      <button class=s onclick="OPEN_EX=OPEN_EX==='${e.id}'?null:'${e.id}';render()">${isOpen?'Ocultar':'Ver / Editar'}</button>
-      <button onclick="openAddClass('${e.id}')">+ Materia</button>
-      <button class=del onclick="S.extraSchedules=S.extraSchedules.filter(x=>x.id!=='${e.id}');save();render()">🗑️</button></div>
-      ${isOpen?`<div style="margin-top:8px">${renderMiniGrid(e.items)}</div>`:''}
-    </div>`}).join('')||'<small style="color:var(--mu)">Aún no has creado horarios extras.</small>'}</div>`;
-}
-function addExtraSched(){const n=$('#ex_o').value.trim();if(!n)return;S.extraSchedules.push({id:uid(),owner:n,items:[]});save();render()}
-function sUpdMap(mid,sid,k,v){const m=S.maps.find(x=>x.id===mid);if(!m)return;const s=m.subjects.find(x=>x.id===sid);if(s){s[k]=v;save();render()}}
-function importExcelMap(){
-  const raw=($('#bulk_map').value||'').trim(),mid=$('#imp_mp').value;
-  const map=S.maps.find(m=>m.id===mid);if(!raw||!map)return alert('Pega las filas de tu Excel.');
-  let n=0;
-  for(const line of raw.split(/\r?\n/)){
-    const c=line.split(/\t|\|/).map(x=>x.trim());
-    if(c.length<2||/^semestre$/i.test(c[0]))continue;
-    const rawSt=(c[6]||'').toLowerCase();
-    const status=/✓|✔|✅|si|sí|ok|cursada/.test(rawSt)?'ok':/✗|✘|❌|x|no/.test(rawSt)?'no':/pend|⏳/.test(rawSt)?'pend':'no';
-    map.subjects.push({id:uid(),sem:+c[0]||1,name:c[1],subname:'',ht:+c[2]||0,hp:+c[3]||0,credits:+c[5]||0,status,grade:'',semTaken:+c[7]||(+c[0]||1),mode:'Ordinario',prof:'',p1:'',p2:'',p3:''});
-    n++;
-  }
-  save();render();alert(`Se importaron ${n} materias a "${map.name}".`);
-}
-function addCal(){S.calendar.push({id:uid(),date:$('#ce_d').value,title:$('#ce_t').value,type:$('#ce_k').value});save();render()}
-function addProf(){
-  const n=$('#pr_n').value.trim();if(!n)return alert('Pon el nombre.');
-  S.profs.push({id:uid(),name:n,c:{caracter:$('#pr_1').value,tareas:$('#pr_2').value,barco:$('#pr_3').value,dificultad:$('#pr_4').value,examenes:$('#pr_5').value}});
-  save();render();
-}
-function addMap(){const n=$('#mp_n').value.trim();if(!n)return;S.maps.push({id:uid(),name:n,default:false,subjects:[]});save();render()}
-function setDefMap(id){S.maps.forEach(m=>m.default=m.id===id);save();render()}
-function delMap(id){if(S.maps.length<=1)return alert('Debe haber al menos un mapa.');S.maps=S.maps.filter(m=>m.id!==id);if(!S.maps.some(m=>m.default))S.maps[0].default=true;save();render()}
-
-/* ---------- EXPORTAR EXCEL ---------- */
-function crc(b){let t=crc.t,c=-1;if(!t){t=crc.t=[];for(let n=0;n<256;n++){let v=n;for(let k=0;k<8;k++)v=v&1?0xEDB88320^(v>>>1):v>>>1;t[n]=v>>>0}}for(let i=0;i<b.length;i++)c=t[(c^b[i])&255]^(c>>>8);return(c^-1)>>>0}
-function zip(files){const e=new TextEncoder(),P=[],C=[];let off=0,cs=0;for(const[n,s]of files){const nb=e.encode(n),d=e.encode(s),c=crc(d);
-const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x800,true);h.setUint32(14,c,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nb.length,true);P.push(h,nb,d);
-const g=new DataView(new ArrayBuffer(46));g.setUint32(0,0x02014b50,true);g.setUint16(4,20,true);g.setUint16(6,20,true);g.setUint16(8,0x800,true);g.setUint32(16,c,true);g.setUint32(20,d.length,true);g.setUint32(24,d.length,true);g.setUint16(28,nb.length,true);g.setUint32(42,off,true);C.push(g,nb);cs+=46+nb.length;off+=30+nb.length+d.length}
-const z=new DataView(new ArrayBuffer(22));z.setUint32(0,0x06054b50,true);z.setUint16(8,files.length,true);z.setUint16(10,files.length,true);z.setUint32(12,cs,true);z.setUint32(16,off,true);
-return new Blob([...P,...C,z],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
-function sheetXml(rows){return'<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'+rows.map((r,i)=>`<row r="${i+1}">`+r.map((v,j)=>{const ref=String.fromCharCode(65+j)+(i+1);return typeof v==='number'?`<c r="${ref}"><v>${v}</v></c>`:`<c r="${ref}" t="inlineStr"><is><t>${esc(v)}</t></is></c>`}).join('')+'</row>').join('')+'</sheetData></worksheet>'}
-function exportXlsx(){
-  const sh=[
-    ['Kardex',[['Sem','Materia','Subnombre','HT','HP','Créditos','Estado','Calif','Sem cursado','Modalidad','Profesor'],...mainMap().subjects.map(s=>[s.sem,s.name,s.subname,s.ht,s.hp,s.credits,s.status,s.grade,s.semTaken,s.mode,s.prof||''])]],
-    ['Tareas',[['Tipo','Materia','Descripción','Encargo','Entrega','Plataforma','Importancia','Finalizada'],...S.tasks.map(t=>[t.kind,t.subject,t.desc,t.assigned,t.due,t.platform,t.prio,t.done?'Sí':'No'])]],
-    ['Horario',[['Materia','Grupo','Salón','Profesor','Equipo','Bloques'],...S.schedule.map(c=>[c.name,c.group,c.room,c.prof,c.team,c.slots.map(s=>s.day+' '+s.slot).join(', ')])]]
-  ];
-  const N='http://schemas.openxmlformats.org/';
-  const blob=zip([
-    ['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+sh.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')+'</Types>'],
-    ['_rels/.rels',`<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="${N}package/2006/relationships"><Relationship Id="rId1" Type="${N}officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
-    ['xl/workbook.xml',`<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="${N}spreadsheetml/2006/main" xmlns:r="${N}officeDocument/2006/relationships"><sheets>`+sh.map((s,i)=>`<sheet name="${esc(s[0])}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')+'</sheets></workbook>'],
-    ['xl/_rels/workbook.xml.rels',`<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="${N}package/2006/relationships">`+sh.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${N}officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')+'</Relationships>'],
-    ...sh.map((s,i)=>[`xl/worksheets/sheet${i+1}.xml`,sheetXml(s[1])])
-  ]);
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`mi-escuela-${iso(new Date())}.xlsx`;a.click();
-}
-
-/* ---------- CONFIGURACIÓN ---------- */
-function mvTab(page,i,d){const a=S.ui.tabs[page];const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];save();openCfg();render()}
-function addPlat(){const v=$('#new_plat').value.trim();if(v&&!S.ui.platforms.includes(v)){S.ui.platforms.push(v);save();openCfg();render()}}
-function delPlat(i){S.ui.platforms.splice(i,1);save();openCfg();render()}
-function closeOv(){const o=$('#ov');o&&o.remove()}
-function ov(h){closeOv();const o=document.createElement('div');o.id='ov';o.onclick=e=>{if(e.target===o)closeOv()};o.innerHTML=h;document.body.append(o)}
-function openCfg(){
-  let b='';
-  if(CFG==='perfil')b=`<div style="text-align:center;margin:8px 0">${S.profile.photo?`<img src="${S.profile.photo}" style="width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid var(--pr)">`:'<div style="font-size:60px">👤</div>'}</div>
-    <div class=f><div><label>Foto de perfil</label><input type=file accept="image/*" onchange="loadImg(this,u=>{S.profile.photo=u;save();theme();openCfg()})"></div>
-    <div><label>Nombre</label><input value="${esc(S.profile.name)}" oninput="S.profile.name=this.value;save();theme()"></div>
-    <div><label>Tema</label><select onchange="S.profile.theme=this.value;save();theme()"><option value=light ${S.profile.theme==='light'?'selected':''}>☀️ Claro</option><option value=dark ${S.profile.theme==='dark'?'selected':''}>🌙 Oscuro</option></select></div>
-    <div><label>Formato hora</label><select onchange="S.ui.hr24=this.value==='24';save();render()"><option value=24 ${S.ui.hr24?'selected':''}>24 hrs</option><option value=12 ${!S.ui.hr24?'selected':''}>AM/PM</option></select></div>
-    <div><label>Semestre actual</label><input type=number value="${S.ui.curSem}" oninput="S.ui.curSem=+this.value||1;save();render()"></div>
-    <div><label>Carga mín / media / máx</label><div style="display:flex;gap:4px"><input type=number value="${S.ui.loadMin}" oninput="S.ui.loadMin=+this.value;save()"><input type=number value="${S.ui.loadMed}" oninput="S.ui.loadMed=+this.value;save()"><input type=number value="${S.ui.loadMax}" oninput="S.ui.loadMax=+this.value;save()"></div></div></div>
-    <h3 style="margin-top:14px">Plataformas de entrega (Tareas)</h3>
-    <div style="margin-bottom:6px">${(S.ui.platforms||DEF_PLATFORMS).map((p,i)=>`<span class=chip style="font-size:12px;padding:4px 8px">${esc(p)} <a onclick="delPlat(${i})" style="cursor:pointer;color:var(--ga)">✕</a></span>`).join('')}</div>
-    <div class=bar><input id=new_plat placeholder="Nueva plataforma" style="flex:1"><button onclick="addPlat()">Añadir</button></div>`;
-  else if(CFG==='paginas')b=`<h3>Ocultar páginas (sin borrar datos)</h3>`+PAGES.map(([k,l,i])=>`<label style="display:flex;gap:8px;align-items:center;margin:6px 0;color:var(--tx);font-size:14px"><input type=checkbox style="width:auto" ${S.ui.hidePages[k]?'':'checked'} onchange="S.ui.hidePages['${k}']=!this.checked;save();nav()"> ${i} ${l}</label>`).join('')+
-    `<h3 style="margin-top:14px">Reordenar pestañas</h3>`+Object.keys(DEF_TABS).map(p=>`<div style="margin-bottom:8px"><b>${p.toUpperCase()}</b><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">${(S.ui.tabs[p]||DEF_TABS[p]).map((t,i,a)=>`<span class=chip style="font-size:12px;padding:4px 8px">${i?`<a onclick="mvTab('${p}',${i},-1)" style="cursor:pointer">◀</a> `:''}${TAB_LBL[t]||t}${i<a.length-1?` <a onclick="mvTab('${p}',${i},1)" style="cursor:pointer">▶</a>`:''}</span>`).join('')}</div></div>`).join('');
-  else b=`<h3>📗 Exportar a Excel</h3><div class=bar><button onclick="exportXlsx()">Descargar .xlsx (Kardex, Tareas, Horario)</button></div>
-    <h3 style="margin-top:14px">💾 Respaldo y sincronización JSON</h3><div class=bar><button onclick="exportJson()">Exportar JSON</button>
-    <label style="margin:0"><span class=s style="display:inline-block;padding:8px 12px;border-radius:12px;border:1.5px solid var(--ln);cursor:pointer">Importar / Fusionar</span><input type=file accept=".json" class=hid onchange="importJson(this)"></label></div>`;
-  ov(`<div class=card><div class=bar style="margin:0 0 10px"><h3 style="margin:0;flex:1">⚙️ Configuración (v${VER})</h3><button class=del style="color:var(--tx)" onclick="closeOv()">✕</button></div>
-    <div class=seg><button class="${CFG==='perfil'?'':'s'}" onclick="CFG='perfil';openCfg()">👤 Perfil</button><button class="${CFG==='paginas'?'':'s'}" onclick="CFG='paginas';openCfg()">📑 Páginas</button><button class="${CFG==='datos'?'':'s'}" onclick="CFG='datos';openCfg()">💾 Datos</button></div>${b}</div>`);
-}
-function loadImg(inp,cb){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>cb(r.result);r.readAsDataURL(f)}
-function exportJson(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download=`mi-escuela-${iso(new Date())}.json`;a.click()}
-function importJson(inp){const f=inp.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);S={...defState(),...d};save();theme();nav();render();closeOv();alert('Datos importados correctamente.')}catch{alert('Archivo no válido.')}})}
-
-theme();nav();render();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-</script>
-</body>
-</html>
+const KEY='escuela_v1',D=['Lun','Mar','Mié','Jue','Vie','Sáb'],PG=['Principal','Tareas','Horario','Kárdex','Propuestas','Resumen','Más'];
+const base={tareas:[],hor:[],kar:[],gr:[],props:[],ev:[],notas:'',cfg:{nombre:'',h12:false,cMin:0,cMed:0,cMax:0,plats:['Teams','Classroom','Moodle','Correo','En clase'],oc:[],col:{},eq:{}}};
+let S=base;try{S={...base,...JSON.parse(localStorage[KEY])}}catch(e){}
+let pg='Principal',ed=null,orden='fecha',vista='h',gen=[];
+const $=id=>document.getElementById(id),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),N=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(),id=()=>Date.now()+Math.random();
+const hoy=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+function save(){try{localStorage[KEY]=JSON.stringify(S)}catch(e){document.title='No se pudo guardar'}render()}
+const hm=t=>S.cfg.h12?((+t.slice(0,2)+11)%12+1)+t.slice(2)+(t<'12'?' am':' pm'):t;
+const card=(t,b)=>`<div class="card"><h3>${t}</h3>${b||'<small>Aún no hay datos.</small>'}</div>`;
+const btn=(t,a,c='s')=>`<button type="button" class="${c}" onclick="${a}">${t}</button>`;
+const inp=(n,l,t='text',v='',x='')=>`<label>${l}<input name="${n}" type="${t}" value="${E(v)}" ${x}></label>`;
+const sel=(n,l,o,v)=>`<label>${l}<select name="${n}">${o.map(x=>`<option ${x==v?'selected':''}>${E(x)}</option>`).join('')}</select></label>`;
+const col=m=>S.cfg.col[m]||'#6C5CE7';
+const materias=()=>[...new Set([...S.kar,...S.gr,...S.hor].map(x=>x.mat))].sort();
+const dl=()=>`<datalist id="dm">${materias().map(m=>`<option value="${E(m)}">`).join('')}</datalist>`;
+const fd=f=>{f.preventDefault();return Object.fromEntries(new FormData(f.target))};
+function del(k,i){S[k]=S[k].filter(x=>x.id!=i);save()}
+// Tareas
+function addT(e){const f=fd(e),t=S.tareas.find(x=>x.id==ed);t?Object.assign(t,f):S.tareas.push({...f,id:id(),done:false});ed=null;save()}
+function fin(i){const t=S.tareas.find(x=>x.id==i);t.done=!t.done;save()}
+const pri={Alta:0,Media:1,Baja:2},cmp={fecha:(a,b)=>a.fin.localeCompare(b.fin),'fecha desc':(a,b)=>b.fin.localeCompare(a.fin),materia:(a,b)=>a.mat.localeCompare(b.mat),importancia:(a,b)=>pri[a.pri]-pri[b.pri],'exámenes primero':(a,b)=>a.tipo.localeCompare(b.tipo),'tareas primero':(a,b)=>b.tipo.localeCompare(a.tipo)};
+const tl=l=>l.map((t,i)=>`<div class="row" style="border-color:${col(t.mat)}">${i+1}. <b>${E(t.desc)}</b> (${t.tipo}, ${t.pri})<br><small>${E(t.mat)}. Entrega ${t.fin} en ${E(t.plat)}${!t.done&&t.fin<hoy()?', atrasada':''}</small><br>${btn(t.done?'Reabrir':'Finalizar',`fin(${t.id})`)} ${btn('Editar',`ed=${t.id};pg='Tareas';render()`)} ${btn('Borrar',`del('tareas',${t.id})`)}</div>`).join('');
+const pend=()=>S.tareas.filter(t=>!t.done).sort(cmp.fecha);
+// Horario
+const clases=(gs)=>gs.flatMap(g=>g.s.map(s=>({...s,g})));
+const choca=(a,b)=>clases([a]).some(x=>clases([b]).some(y=>x.d==y.d&&x.i<y.f&&y.i<x.f));
+const det=c=>`<details class="row" style="border-color:${col(c.g.mat)}"><summary>${hm(c.i)} a ${hm(c.f)} <b>${E(c.g.mat)}</b><br><small>${E(c.g.g)}, salón ${E(c.aula)}, ${E(c.prof)}</small></summary>${c.lab?'Laboratorio':'Teoría'}<br>Profesores: ${E([...new Set(c.g.s.map(s=>s.prof+(s.lab?' (lab)':'')))].join(', '))}<br>Tareas pendientes: ${pend().some(t=>N(t.mat)==N(c.g.mat)&&t.fin>=hoy())?'sí':'no'}<br>Equipo: <input size="4" value="${E(S.cfg.eq[c.g.mat])}" onchange="S.cfg.eq[this.dataset.m]=this.value;save()" data-m="${E(c.g.mat)}"> Color: <input type="color" value="${col(c.g.mat)}" data-m="${E(c.g.mat)}" onchange="S.cfg.col[this.dataset.m]=this.value;save()"></details>`;
+function grid(gs,v){const c=clases(gs).sort((a,b)=>a.i.localeCompare(b.i)),h=(new Date().getDay()+6)%7;if(!c.length)return'';
+if(v=='v')return D.map((d,i)=>{const l=c.filter(x=>x.d==i);return l.length?`<div class="${i==h?'hoy':''}"><b>${d}</b>${l.map(det).join('')}</div>`:''}).join('');
+return`<table><tr><th>Hora</th>${D.map((d,i)=>`<th class="${i==h?'hoy':''}">${d}</th>`).join('')}</tr>${[...new Set(c.map(x=>x.i+'-'+x.f))].map(r=>`<tr><th>${r.split('-').map(hm).join(' ')}</th>${D.map((d,i)=>`<td>${c.filter(x=>x.d==i&&x.i+'-'+x.f==r).map(x=>`<b style="color:${col(x.g.mat)}">${E(x.g.mat)}</b><br>${E(x.g.g)} ${E(x.aula)}<br><small>${E(x.prof)}</small>`).join('')}</td>`).join('')}</tr>`).join('')}</table>`}
+// Grupos
+function sesion(g,mat,s){let x=S.gr.find(x=>x.g==g&&N(x.mat)==N(mat));if(!x)S.gr.push(x={id:id(),g,mat,s:[]});if(!x.s.some(y=>y.d==s.d&&y.i==s.i&&y.prof==s.prof))x.s.push(s)}
+function addG(e){const f=fd(e),ds=D.map((d,i)=>i).filter(i=>f['d'+i]);if(!ds.length||f.i>=f.f||f.i<'07:00'||f.f>'20:30')return alert('Elige días y un horario entre 7:00 y 20:30');ds.forEach(d=>sesion(f.g.trim(),f.mat.trim(),{d,i:f.i,f:f.f,aula:f.aula,prof:f.prof.trim(),lab:!!f.lab}));save()}
+function pegaG(){let n=0;$('pg').value.split('\n').forEach(l=>{const c=l.split('\t').map(x=>x.trim());if(c.length<9)return;for(let d=0;d<5;d++){const m=c[2+d].match(/(\d?\d:\d\d)\s*-\s*(\d?\d:\d\d)/);if(m){sesion(c[0],c[1],{d,i:m[1].padStart(5,'0'),f:m[2].padStart(5,'0'),aula:c[7],prof:c[8],lab:/^[A-Z]/.test(c[7])});n++}}});alert(n+' sesiones importadas');save()}
+const cred=m=>+(S.kar.find(k=>N(k.mat)==N(m))?.cr||0);
+function generar(e){const f=fd(e),ms=[...new FormData(e.target).getAll('m')],max=+f.max||Infinity;gen=[];
+(function rec(k,a,c){if(gen.length>=30)return;if(k==ms.length){if(a.length)gen.push({gs:a,c});return}for(const g of S.gr.filter(g=>g.mat==ms[k])){const n=c+cred(g.mat);if(n<=max&&g.s.every(s=>s.i>=f.ent&&s.f<=f.sal)&&!a.some(b=>choca(g,b)))rec(k+1,[...a,g],n)}})(0,[],0);
+render();if(!gen.length)alert('Ninguna combinación cumple los filtros')}
+const guarda=i=>{S.props.push({id:id(),nom:'Propuesta '+(S.props.length+1),gs:gen[i].gs,c:gen[i].c,fav:false});save()};
+function usar(i){S.hor=structuredClone(S.props.find(p=>p.id==i).gs);save()}
+function fav(i){const p=S.props.find(p=>p.id==i);p.fav=!p.fav;save()}
+// Kárdex
+function addK(e){const f=fd(e);S.kar.push({...f,id:id()});save()}
+function pegaK(){$('pk').value.split('\n').forEach(l=>{const c=l.split('\t').map(x=>x.trim());if(c.length<6||!+c[0])return;const [sem,mat,t,p,,cr,cur='',sc='']=c,k={sem,mat,t,p,cr,sc,st:/✔|✓|^s[ií]$/i.test(cur)||sc?'Sí':'No',cal:''},o=S.kar.find(x=>N(x.mat)==N(mat));o?Object.assign(o,k,{cal:o.cal}):S.kar.push({...k,id:id()})});save()}
+function setK(i,k,v){S.kar.find(x=>x.id==i)[k]=v;save()}
+const prom=l=>{const c=l.filter(x=>x.cal!==''&&x.cal!=null);return c.length?(c.reduce((a,x)=>a+ +x.cal,0)/c.length).toFixed(2):'sin datos'};
+function avance(){const tot=S.kar.reduce((a,k)=>a+ +k.cr,0),h=S.kar.filter(k=>k.st=='Sí'),c=h.reduce((a,k)=>a+ +k.cr,0),p=tot?(c/tot*100).toFixed(1):0;return`Promedio general: <b>${prom(h)}</b><br>Materias cursadas: ${h.length} de ${S.kar.length}<br>Créditos: ${c} de ${tot} (${p}%), faltan ${tot-c}<br><progress max="100" value="${p}"></progress>`}
+function porSem(){return[...new Set(S.kar.filter(k=>k.sc).map(k=>k.sc))].sort((a,b)=>a-b).map(s=>`Semestre ${E(s)}: <b>${prom(S.kar.filter(k=>k.sc==s))}</b>`).join('<br>')}
+function sim(){const extra=[...document.querySelectorAll('.sim')].filter(i=>i.value!=='').map(i=>({cal:i.value}));$('rs').textContent=prom([...S.kar.filter(k=>k.st=='Sí'),...extra])}
+// Datos
+function baja(o,n){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download=n;a.click()}
+async function sube(i){try{const o=JSON.parse(await i.files[0].text());if(o.tipo=='horario'){S.props.push({id:id(),nom:'Compartido: '+o.nom,gs:o.gs,c:0});}else{if(!o.tareas||!o.cfg)throw 0;if(!confirm('¿Reemplazar todos tus datos con este respaldo?'))return;S={...base,...o}}save()}catch(e){alert('Archivo no válido')}}
+function cfg(e){const f=fd(e);Object.assign(S.cfg,{nombre:f.nombre,h12:f.h=='12 h',cMin:+f.a,cMed:+f.b,cMax:+f.c,plats:f.pl.split(',').map(x=>x.trim()).filter(Boolean),oc:PG.filter((p,i)=>f['o'+i])});save()}
+function addE(e){S.ev.push({...fd(e),id:id()});save()}
+const evs=all=>S.ev.filter(x=>all||x.f>=hoy()).sort((a,b)=>a.f.localeCompare(b.f)).slice(0,all?99:3).map(x=>`<div class="row">${x.f}: ${E(x.t)} ${all?btn('Borrar',`del('ev',${x.id})`):''}</div>`).join('');
+const V={
+Principal(){const d=(new Date().getDay()+6)%7,n=new Date().toTimeString().slice(0,5);return card('Clases de hoy',clases(S.hor).filter(c=>c.d==d&&c.f>n).sort((a,b)=>a.i.localeCompare(b.i)).map(det).join(''))+card('Entregas próximas',tl(pend().slice(0,4)))+card('Kárdex',avance())+card('Fechas importantes',evs())},
+Tareas(){const t=S.tareas.find(x=>x.id==ed)||{fe:hoy()};return card(ed?'Editar':'Anotar tarea o examen',`<form onsubmit="addT(event)">${sel('tipo','Tipo',['Tarea','Examen'],t.tipo)}${inp('mat','Materia','text',t.mat,'list="dm" required')}${inp('desc','Descripción','text',t.desc,'required')}${inp('fe','Encargo','date',t.fe)}${inp('fin','Entrega o examen','date',t.fin,'required')}${sel('plat','Plataforma',S.cfg.plats,t.plat)}${sel('pri','Importancia',['Alta','Media','Baja'],t.pri||'Media')}<button>Guardar</button></form>${dl()}`)+card('Pendientes',`<select onchange="orden=this.value;render()">${Object.keys(cmp).map(k=>`<option ${k==orden?'selected':''}>${k}</option>`).join('')}</select>`+tl(pend().sort(cmp[orden])))+card('Finalizadas',tl(S.tareas.filter(t=>t.done)))},
+Horario(){return card('Mi horario',btn(vista=='h'?'Ver vertical':'Ver horizontal',"vista=vista=='h'?'v':'h';render()")+' '+btn('Compartir',"baja({tipo:'horario',nom:S.cfg.nombre,gs:S.hor},'horario.json')")+grid(S.hor,vista)||'')+'<p><small>Se llena desde Propuestas, con el botón Usar.</small></p>'},
+'Kárdex'(){return card('Avance',avance()+'<br>'+porSem())+card('Pegar desde Excel',`<small>Copia las filas, de la columna Semestre a Semestre cursado.</small><textarea id="pk"></textarea>${btn('Importar','pegaK()','')}`)+card('Agregar materia',`<form onsubmit="addK(event)">${inp('sem','Semestre del mapa','number','','required')}${inp('mat','Materia','text','','required')}${inp('t','Horas teoría','number',0,'step=".5"')}${inp('p','Horas práctica','number',0,'step=".5"')}${inp('cr','Créditos','number','','step=".5" required')}${sel('st','Cursada',['No','Sí','Pendiente'])}${inp('cal','Calificación','number','','min="0" max="10" step=".1"')}${inp('sc','Semestre cursado','number')}<button>Agregar</button></form>`)+card('Materias',S.kar.length?`<table><tr><th>#</th><th>Materia</th><th>Créd.</th><th>Cursada</th><th>Calif.</th><th>Sem. cursado</th></tr>${S.kar.map((k,i)=>`<tr><td>${i+1}</td><td><details><summary>${E(k.mat)}</summary>Semestre ${E(k.sem)}, teoría ${E(k.t)} h, práctica ${E(k.p)} h, total ${+k.t+ +k.p} h ${btn('Borrar',`del('kar',${k.id})`)}</details></td><td>${E(k.cr)}</td><td><select onchange="setK(${k.id},'st',this.value)">${['No','Sí','Pendiente'].map(o=>`<option ${o==k.st?'selected':''}>${o}</option>`).join('')}</select></td><td><input type="number" min="0" max="10" step=".1" style="width:65px" value="${E(k.cal)}" onchange="setK(${k.id},'cal',this.value)"></td><td><input type="number" style="width:55px" value="${E(k.sc)}" onchange="setK(${k.id},'sc',this.value)"></td></tr>`).join('')}</table>`:'')+card('Simulación de materias actuales',S.hor.length?S.hor.map(g=>`<div>${E(g.mat)} <input class="sim" type="number" min="0" max="10" step=".1" oninput="sim()"></div>`).join('')+'Promedio simulado: <b id="rs"></b>':'')},
+Propuestas(){const ms=[...new Set(S.gr.map(g=>g.mat))];return card('Pegar tabla de horarios',`<small>Pega desde Excel las columnas Grupo, Materia, Lunes a Viernes, Aula y Docente. El texto copiado directo del PDF pierde los días.</small><textarea id="pg"></textarea>${btn('Importar','pegaG()','')}`)+card('Agregar sesión a un grupo',`<form onsubmit="addG(event)">${inp('g','Grupo','text','','required')}${inp('mat','Materia','text','','list="dm" required')}${inp('i','Inicio','time','07:00')}${inp('f','Fin','time','08:30')}${inp('aula','Salón')}${inp('prof','Profesor')}<div>${D.map((d,i)=>`<label style="display:inline"><input type="checkbox" name="d${i}">${d} </label>`).join('')}</div><label><span><input type="checkbox" name="lab"> Laboratorio</span></label><button>Agregar</button></form>${dl()}`)+card('Grupos anotados',S.gr.map(g=>`<div class="row">${E(g.g)} <b>${E(g.mat)}</b><br><small>${g.s.map(s=>`${D[s.d]} ${hm(s.i)}-${hm(s.f)} ${E(s.prof)}`).join('; ')}</small> ${btn('Borrar',`del('gr',${g.id})`)}</div>`).join(''))+card('Crear horarios',ms.length?`<form onsubmit="generar(event)"><div style="grid-column:1/-1">${ms.map(m=>`<label><span><input type="checkbox" name="m" value="${E(m)}"> ${E(m)}</span></label>`).join('')}</div>${inp('ent','Entrada desde','time','07:00')}${inp('sal','Salida máxima','time','20:30')}${inp('max','Créditos máximos','number',S.cfg.cMed||'')}<button>Generar</button></form>`+gen.map((o,i)=>`<details><summary>Opción ${i+1}, ${o.c} créditos</summary>${grid(o.gs,'v')}${btn('Guardar',`guarda(${i})`,'')}</details>`).join(''):'')+card('Guardadas',[...S.props].sort((a,b)=>!!b.fav-!!a.fav).map(p=>`<details class="row"><summary>${p.fav?'★ ':''}${E(p.nom)}</summary>${grid(p.gs,'h')}${btn('Usar',`usar(${p.id})`,'')} ${btn('Destacar',`fav(${p.id})`)} ${btn('Borrar',`del('props',${p.id})`)}</details>`).join(''))},
+Resumen(){const n=S.tareas.length,f=S.tareas.filter(t=>t.done).length;return card('Entregas',`${f} de ${n} finalizadas (${n?Math.round(f/n*100):0}%)<br>`+[...new Set(S.tareas.map(t=>t.mat))].map(m=>{const l=S.tareas.filter(t=>t.mat==m);return`${E(m)}: ${l.filter(t=>t.done).length} de ${l.length}`}).join('<br>'))+card('Trayectoria',avance()+'<br>'+porSem())},
+'Más'(){const c=S.cfg;return card('Calendario',`<form onsubmit="addE(event)">${inp('t','Evento','text','','required')}${inp('f','Fecha','date','','required')}<button>Anotar</button></form>`+evs(true))+card('Anotaciones',`<textarea onchange="S.notas=this.value;save()">${E(S.notas)}</textarea>`)+card('Configuración',`<form onsubmit="cfg(event)">${inp('nombre','Nombre','text',c.nombre)}${sel('h','Formato de hora',['24 h','12 h'],c.h12?'12 h':'24 h')}${inp('a','Carga mínima','number',c.cMin)}${inp('b','Carga media','number',c.cMed)}${inp('c','Carga máxima (altas)','number',c.cMax)}${inp('pl','Plataformas, separadas por coma','text',c.plats.join(', '))}<div>Ocultar: ${PG.slice(1,6).map(p=>`<label><span><input type="checkbox" name="o${PG.indexOf(p)}" ${c.oc.includes(p)?'checked':''}> ${p}</span></label>`).join('')}</div><button>Guardar</button></form>`)+card('Respaldo y sincronización',btn('Exportar todo',"baja(S,'respaldo-escuela.json')",'')+'<p><label>Importar respaldo u horario compartido<input type="file" accept=".json" onchange="sube(this)"></label></p>')}};
+function render(){$('h').textContent=pg+(S.cfg.nombre?' de '+S.cfg.nombre:'');$('m').innerHTML=V[pg]();$('n').innerHTML=PG.filter(p=>!S.cfg.oc.includes(p)).map(p=>`<button class="${p==pg?'on':''}" onclick="pg='${p}';ed=null;render()">${p}</button>`).join('')}
+render();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
